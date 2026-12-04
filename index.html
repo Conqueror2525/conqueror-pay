@@ -138,7 +138,7 @@ async function createMerchant(e){
   const business_email=$("businessEmail").value.trim();
   let website_url=$("websiteUrl").value.trim()||null;
   if(website_url){const u=new URL(website_url);if(!["http:","https:"].includes(u.protocol))throw new Error("Website must begin with https:// or http://")}
-  const {data,error}=await client.from("merchants").insert({business_name,legal_name,country_code,default_currency,business_email,website_url}).select("id").single();
+  const {data,error}=await client.rpc("create_merchant_workspace",{p_business_name:business_name,p_legal_name:legal_name,p_country_code:country_code,p_default_currency:default_currency,p_business_email:business_email,p_website_url:website_url});
   if(error)throw error;
   msg.textContent="Merchant workspace created. Loading your business dashboard…";
   await loadMerchantWorkspace(currentUser);
