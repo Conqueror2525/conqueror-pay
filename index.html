@@ -60,6 +60,7 @@
 <script>
 const SUPABASE_URL = "https://xlmhfrfmbibvsyfhgsxs.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_GPH63hNU4EEMLKanUM8RHQ_KKGM-zEi";
+const AUTH_REDIRECT_URL = "https://conqueror2525.github.io/conqueror-pay/";
 const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 let mode = "signup";
 const $ = id => document.getElementById(id);
@@ -72,7 +73,7 @@ try{
  const email=$("email").value.trim(),password=$("password").value;
  if(mode==="signup"){
   const full_name=$("fullName").value.trim();if(!full_name)throw new Error("Please enter your full name.");
-  const {data,error}=await client.auth.signUp({email,password,options:{data:{full_name}}});if(error)throw error;
+  const {data,error}=await client.auth.signUp({email,password,options:{data:{full_name},emailRedirectTo:AUTH_REDIRECT_URL}});if(error)throw error;
   if(data.session){await showDashboard(data.session.user);closeAuth()}else{message("Account created. Check your email for the confirmation link, then return here and sign in.")}
  }else{
   const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;
