@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081326">
+<title>CONQUEROR PAY — Payments without boundaries</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#081326;--navy2:#0d1d37;--panel:#102341;--line:rgba(165,190,225,.14);--muted:#91a4c1;--text:#edf4ff;--blue:#438cff;--cyan:#58d5e8;--green:#36c995;--red:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 5%,#142f57 0,transparent 32%),var(--navy);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}.shell{max-width:1200px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 0 30px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.08em}.mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#4c9aff,#48d3e4);display:grid;place-items:center;color:#06152b;font-size:20px;font-weight:950;box-shadow:0 10px 30px #438cff44}.brand small{display:block;color:#91a4c1;font-size:10px;letter-spacing:.2em;margin-top:3px}.nav{display:flex;gap:22px;color:#b7c7df;font-size:13px}.nav a{color:inherit;text-decoration:none}.nav a:hover{color:white}.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:750;color:white;background:linear-gradient(110deg,#397ff0,#3cafe0);box-shadow:0 8px 24px #347de533}.btn.secondary{background:#142a49;border:1px solid var(--line);box-shadow:none}.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none}.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:42px;align-items:center;padding:55px 0 75px}.eyebrow{color:#6ed9e8;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-size:clamp(42px,6vw,70px);line-height:1.03;letter-spacing:-.055em;margin:18px 0}.hero h1 span{background:linear-gradient(90deg,#71aaff,#5be0e8);background-clip:text;color:transparent}.hero p{color:#a7b8d1;line-height:1.8;max-width:560px;font-size:16px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:32px;color:#91a4c1;font-size:12px}.trust span:before{content:"✓";color:#45d4a7;margin-right:7px}.preview{border:1px solid var(--line);border-radius:24px;background:linear-gradient(150deg,#142b4b,#0c1b32);padding:22px;box-shadow:0 30px 90px #0005;transform:rotate(1deg)}.preview-head{display:flex;justify-content:space-between;color:#a8bad3;font-size:12px}.balance{font-size:34px;font-weight:800;margin:22px 0 5px}.positive{color:#50d7a8;font-size:12px}.bars{height:130px;display:flex;align-items:end;gap:9px;margin:22px 0}.bars i{flex:1;border-radius:7px 7px 2px 2px;background:linear-gradient(#55cfe5,#397ff0);opacity:.85}.preview-row{display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid var(--line);font-size:12px;color:#b7c7df}.section{padding:35px 0 65px}.section h2{font-size:30px;letter-spacing:-.03em;margin:10px 0}.section>p{color:var(--muted);max-width:620px;line-height:1.7}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:25px}.feature{padding:22px;border:1px solid var(--line);background:#10213b99;border-radius:18px}.feature b{display:block;margin:14px 0 8px}.feature p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}.ico{width:38px;height:38px;border-radius:12px;background:#21416a;color:#78c8ff;display:grid;place-items:center;font-weight:900}.footer{border-top:1px solid var(--line);padding:24px 0;color:#8195b2;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.overlay{position:fixed;inset:0;background:#030914d9;backdrop-filter:blur(10px);display:grid;place-items:center;padding:18px;z-index:5}.auth{width:min(460px,100%);background:#0e203a;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 30px 100px #0008}.auth h2{margin:12px 0 6px;font-size:26px}.sub{color:var(--muted);font-size:13px;line-height:1.6}.tabs{display:flex;gap:8px;margin:22px 0}.tab{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:#132947;color:#9eb2ce}.tab.active{background:#24518a;color:white;border-color:#438cff}.field{margin:13px 0}.field label{display:block;color:#b9c9df;font-size:12px;margin-bottom:7px}.field input{width:100%;padding:13px 14px;border:1px solid #294365;border-radius:11px;background:#09182d;color:white;outline:none}.field input:focus{border-color:#4b9aff;box-shadow:0 0 0 3px #438cff22}.wide{width:100%;margin-top:12px}.message{font-size:12px;line-height:1.5;margin-top:13px;color:#7ce0bf}.message.error{color:#ff9aa8}.fine{font-size:11px;color:#8297b4;line-height:1.6;margin-top:16px}.close{float:right;background:transparent;border:0;color:#9fb3cf;font-size:22px}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 48px);border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#0b1a30}.side{padding:24px 16px;border-right:1px solid var(--line);background:#0d1d35}.side .brand{margin:0 0 34px 8px;font-size:13px}.side-label{font-size:10px;color:#7187a7;letter-spacing:.16em;margin:24px 10px 10px}.side button{width:100%;text-align:left;padding:12px;border:0;border-radius:10px;background:transparent;color:#a9bad2;margin:3px 0}.side button.active,.side button:hover{background:#19385f;color:white}.main{padding:28px;min-width:0}.mainhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.mainhead h1{margin:0;font-size:25px}.userpill{font-size:12px;color:#b4c5dc;background:#142a49;border:1px solid var(--line);padding:10px 13px;border-radius:99px}.notice{margin:25px 0;padding:18px;border:1px solid #397ff055;background:#15345a66;border-radius:14px;color:#c1d4ee;font-size:13px;line-height:1.7}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat{padding:20px;border:1px solid var(--line);border-radius:15px;background:#10233e}.stat span{font-size:12px;color:#91a4c1}.stat strong{display:block;font-size:25px;margin-top:10px}.empty{margin-top:18px;padding:35px 20px;text-align:center;border:1px dashed #355174;border-radius:16px;color:#91a4c1}.empty b{display:block;color:#e5efff;margin-bottom:8px}.mobilemenu{display:none}
+@media(max-width:800px){.nav{display:none}.hero{grid-template-columns:1fr;padding:28px 0 48px}.preview{transform:none}.features{grid-template-columns:1fr}.app{grid-template-columns:1fr}.side{display:none}.side.open{display:block}.mobilemenu{display:inline-flex}.main{padding:20px}.stats{grid-template-columns:1fr}.shell{padding:15px}.hero h1{font-size:47px}}
+</style>
+</head>
+<body>
+<div class="shell" id="landing">
+<header class="top">
+ <div class="brand"><div class="mark">C</div><div>CONQUEROR PAY<small>PAYMENTS WITHOUT BOUNDARIES</small></div></div>
+ <nav class="nav"><a href="#platform">Platform</a><a href="#developers">Developers</a><a href="#about">About</a></nav>
+ <button class="btn" onclick="openAuth('signup')">Create account</button>
+</header>
+<main>
+<section class="hero">
+ <div><div class="eyebrow">A smarter way to move money</div><h1>Payments that move <span>business forward.</span></h1><p>One platform for businesses to manage online payments, track transactions and connect their digital products to payment services as they grow.</p><div class="actions"><button class="btn" onclick="openAuth('signup')">Get started</button><button class="btn secondary" onclick="openAuth('login')">Merchant sign in</button></div><div class="trust"><span>Built for growing businesses</span><span>Developer-ready architecture</span><span>Multi-currency foundation</span></div></div>
+ <div class="preview"><div class="preview-head"><span>MERCHANT OVERVIEW</span><span>DEMO PREVIEW</span></div><div style="color:#9bb0cd;font-size:12px;margin-top:25px">Illustrative balance</div><div class="balance">GH₵ 24,850.00</div><div class="positive">+12.8% <span style="color:#91a4c1">illustrative activity</span></div><div class="bars"><i style="height:34%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:72%"></i><i style="height:58%"></i><i style="height:88%"></i><i style="height:76%"></i><i style="height:100%"></i></div><div class="preview-row"><span>Payment activity</span><b>Demo data</b></div><div class="preview-row"><span>Merchant tools</span><b>Unified dashboard</b></div></div>
+</section>
+<section class="section" id="platform"><div class="eyebrow">One platform, multiple possibilities</div><h2>Everything your payment operation needs.</h2><p>Start with a merchant account and grow into a connected payment experience with transaction visibility, developer tools and operational controls.</p><div class="features">
+ <div class="feature"><div class="ico">↗</div><b>Payment operations</b><p>Organise payment activity, monitor statuses and keep transaction records in one place.</p></div>
+ <div class="feature"><div class="ico">{ }</div><b>Developer tools</b><p>Prepare API credentials, webhook events and integration guides for your applications.</p></div>
+ <div class="feature"><div class="ico">◎</div><b>Merchant management</b><p>Manage business profiles, team access, onboarding and verification workflows.</p></div>
+ </div></section>
+<section class="section" id="developers"><div class="eyebrow">For builders</div><h2>Integrate payments into your product.</h2><p>Our developer environment is being prepared for secure API access, test credentials and event notifications. Live processing will be enabled only through approved payment partners.</p></section>
+<section class="section" id="about"><div class="eyebrow">CONQUEROR PAY</div><h2>Built with trust at the centre.</h2><p>We are developing the platform in stages. Payment processing, settlements and regulated services will be activated only after the relevant provider agreements, security checks and regulatory requirements are satisfied.</p></section>
+</main><footer class="footer"><span>© 2026 CONQUEROR PAY. All rights reserved.</span><span>Payments without boundaries.</span></footer>
+</div>
+<div class="overlay hidden" id="authOverlay"><div class="auth">
+<button class="close" onclick="closeAuth()" aria-label="Close">×</button><div class="brand"><div class="mark">C</div><div>CONQUEROR PAY<small>SECURE MERCHANT ACCESS</small></div></div>
+<h2 id="authTitle">Create your account</h2><div class="sub" id="authSub">Start setting up your business payment workspace.</div>
+<div class="tabs"><button class="tab active" id="signupTab" onclick="setMode('signup')">Create account</button><button class="tab" id="loginTab" onclick="setMode('login')">Sign in</button></div>
+<form id="authForm">
+<div class="field" id="nameField"><label for="fullName">Full name</label><input id="fullName" autocomplete="name" placeholder="Your full name"></div>
+<div class="field"><label for="email">Business email</label><input id="email" type="email" autocomplete="email" required placeholder="you@company.com"></div>
+<div class="field"><label for="password">Password</label><input id="password" type="password" minlength="8" required autocomplete="new-password" placeholder="At least 8 characters"></div>
+<button class="btn wide" id="submitBtn" type="submit">Create account</button>
+<div class="message" id="authMessage" role="status"></div>
+</form><div class="fine">By continuing, you agree to use CONQUEROR PAY in accordance with applicable laws and our future platform terms. Never share your password or payment-provider secret keys.</div>
+</div></div>
+<div class="shell hidden" id="dashboard">
+<div class="app">
+<aside class="side" id="sidebar"><div class="brand"><div class="mark">C</div><div>CONQUEROR PAY<small>MERCHANT PORTAL</small></div></div><div class="side-label">WORKSPACE</div><button class="active">Overview</button><button onclick="showComing('Payments')">Payments</button><button onclick="showComing('Transactions')">Transactions</button><button onclick="showComing('Customers')">Customers</button><div class="side-label">DEVELOPERS</div><button onclick="showComing('API keys')">API keys</button><button onclick="showComing('Webhooks')">Webhooks</button><div class="side-label">ACCOUNT</div><button onclick="showComing('Business settings')">Business settings</button><button onclick="showComing('Team members')">Team members</button><button onclick="logout()">Sign out</button></aside>
+<main class="main"><div class="mainhead"><div><button class="btn secondary mobilemenu" onclick="document.getElementById('sidebar').classList.toggle('open')">Menu</button><h1 style="margin-top:10px">Welcome to CONQUEROR PAY</h1><div class="sub">Your merchant workspace is ready for its next setup stage.</div></div><div class="userpill" id="userEmail">Signed in</div></div>
+<div class="notice" id="dashNotice"><b>Account authentication is connected.</b><br>Your secure sign-in is working. Next we will add the merchant business profile and onboarding process. Payment collection is not enabled yet; no real payments can be accepted at this stage.</div>
+<div class="stats"><div class="stat"><span>Total processed</span><strong>—</strong><span>Available after payment integration</span></div><div class="stat"><span>Successful payments</span><strong>—</strong><span>Live transaction data not connected</span></div><div class="stat"><span>Settlement balance</span><strong>—</strong><span>Provider settlement integration pending</span></div></div>
+<div class="empty" id="dashContent"><b>Your merchant account setup is next</b>We will connect your business details, country, settlement preferences and verification status in the next development stage.</div>
+<div class="fine">This is an early development environment. Dashboard figures are intentionally not simulated as real financial balances.</div>
+</main></div>
+</div>
+<script>
+const SUPABASE_URL = "https://xlmhfrfmbibvsyfhgsxs.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_GPH63hNU4EEMLKanUM8RHQ_KKGM-zEi";
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let mode = "signup";
+const $ = id => document.getElementById(id);
+function openAuth(next="signup"){setMode(next);$("authOverlay").classList.remove("hidden")}
+function closeAuth(){$("authOverlay").classList.add("hidden");$("authMessage").textContent=""}
+function setMode(next){mode=next;$("signupTab").classList.toggle("active",mode==="signup");$("loginTab").classList.toggle("active",mode==="login");$("nameField").classList.toggle("hidden",mode==="login");$("authTitle").textContent=mode==="signup"?"Create your account":"Welcome back";$("authSub").textContent=mode==="signup"?"Start setting up your business payment workspace.":"Sign in to access your merchant workspace.";$("submitBtn").textContent=mode==="signup"?"Create account":"Sign in";$("password").autocomplete=mode==="signup"?"new-password":"current-password";$("authMessage").textContent="";$("authMessage").className="message"}
+function message(text,error=false){$("authMessage").textContent=text;$("authMessage").className=error?"message error":"message"}
+$("authForm").addEventListener("submit",async e=>{e.preventDefault();const btn=$("submitBtn");btn.disabled=true;btn.textContent="Please wait…";message("");
+try{
+ const email=$("email").value.trim(),password=$("password").value;
+ if(mode==="signup"){
+  const full_name=$("fullName").value.trim();if(!full_name)throw new Error("Please enter your full name.");
+  const {data,error}=await client.auth.signUp({email,password,options:{data:{full_name}}});if(error)throw error;
+  if(data.session){await showDashboard(data.session.user);closeAuth()}else{message("Account created. Check your email for the confirmation link, then return here and sign in.")}
+ }else{
+  const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;
+  await showDashboard(data.user);closeAuth();
+ }
+}catch(err){message(err.message||"Something went wrong. Please try again.",true)}
+finally{btn.disabled=false;btn.textContent=mode==="signup"?"Create account":"Sign in"}
+});
+async function showDashboard(user){$("landing").classList.add("hidden");$("dashboard").classList.remove("hidden");$("userEmail").textContent=user.email||"Signed in"}
+async function logout(){await client.auth.signOut();$("dashboard").classList.add("hidden");$("landing").classList.remove("hidden")}
+function showComing(name){$("dashContent").innerHTML="<b>"+name+" is part of the next build stage.</b>We will activate this module after merchant onboarding and backend controls are ready."}
+client.auth.getSession().then(({data})=>{if(data.session)showDashboard(data.session.user)});
+client.auth.onAuthStateChange((_event,session)=>{if(session)showDashboard(session.user)});
+</script>
+</body>
+</html>
